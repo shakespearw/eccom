@@ -1,0 +1,40 @@
+default: &default
+  adapter: postgresql
+  host: localhost
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  url: postgres://postgres:password@localhost:5432/eccom
+
+
+development:
+  <<: *default
+  database: eccom
+  username: postgres
+  password: password
+
+
+test:
+  <<: *default
+  database: eccom
+  username: postgres
+  password: password
+
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: eccom_production
+    username: eccom_
+    password: <%= ENV["ECCOM_DATABASE_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: eccom_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: eccom_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: eccom_production_cable
+    migrations_paths: db/cable_migrate
